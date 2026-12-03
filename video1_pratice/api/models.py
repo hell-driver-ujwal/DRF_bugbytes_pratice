@@ -41,8 +41,8 @@ class OrderItem(models.Model):
     quantity = models.PositiveIntegerField()
 
     @property
-    def item_subscription(self):
-        return self.product * self.quantity
+    def item_subtotal(self):
+        return self.product.price * self.quantity
 
     def __str__(self):
         return f"{self.quantity} x {self.product.name} in Order {self.product.order_id}"
