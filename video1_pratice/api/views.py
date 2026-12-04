@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from django.db.models import Max
 from django.http import JsonResponse
 from api.serializers import ProductSerializers, OrderItemSerializer, OrderSerializer
 from api.models import Product, Order, OrderItem
@@ -6,26 +7,51 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
 from django.shortcuts import get_object_or_404
+from .serializers import ProductInfoSerializer
+from rest_framework import generics
+
+
+# @api_view(['GET'])
+# def product_list(request):
+#     if request.method == 'GET':
+#         products = Product.objects.all()
+#         serilizer = ProductSerializers(products, many = True)
+#         return Response(serilizer.data, status=status.HTTP_200_OK)
+
+
+class ProductListApiView(generics.ListAPIView):
+    queryset = Product.objects.filter(stock__gt = 0)
+    serializer_class = ProductSerializers
+
+# @api_view(['GET'])
+# def product_detail(request, pk):
+#     if request.method =='GET':
+#         product = get_object_or_404(Product, id = pk)
+#         serilizer = ProductSerializers(product)
+#         return Response(serilizer.data, status=status.HTTP_200_OK)
+
+class ProductDetailApiView(generics.RetrieveAPIView):
+    queryset = Product.objects.all()
+    serializer_class = ProductSerializers
+
+
+# @api_view(['GET'])
+# def order_list(request):
+#     if request.method == 'GET':
+#         order = Order.objects.prefetch_related('items','items__product').all()
+#         serilizer = OrderSerializer(order, many = True)
+#         return Response(serilizer.data, status=status.HTTP_200_OK)
+
+class OrderListApiView(generics.ListAPIView):
+    queryset = Order.objects.prefetch_related('items__product')
+    serializer_class = OrderSerializer
 
 @api_view(['GET'])
-def product_list(request):
-    if request.method == 'GET':
-        products = Product.objects.all()
-        serilizer = ProductSerializers(products, many = True)
-
-        return Response(serilizer.data, status=status.HTTP_200_OK)
-
-@api_view(['GET'])
-def product_detail(request, pk):
-    if request.method =='GET':
-        product = get_object_or_404(Product, id = pk)
-        serilizer = ProductSerializers(product)
-        return Response(serilizer.data, status=status.HTTP_200_OK)
-
-
-@api_view(['GET'])
-def order_list(request):
-    if request.method == 'GET':
-        order = Order.objects.all()
-        serilizer = OrderSerializer(order, many = True)
-        return Response(serilizer.data, status=status.HTTP_200_OK)
+def product_info(request):
+    products = Product.objects.all()
+    serializer = ProductInfoSerializer({
+        'products':products,
+        'count':len(products),
+        'max_price':products.aggregate(max_price= Max('price'))['max_price']
+    })
+    return Response(serializer.data)
