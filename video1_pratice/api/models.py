@@ -45,4 +45,4 @@ class OrderItem(models.Model):
         return self.product.price * self.quantity
 
     def __str__(self):
-        return f"{self.quantity} x {self.product.name} in Order {self.product.order_id}"
+        return f"{self.quantity} x {self.product.name} in Order {self.order.order_id}"
