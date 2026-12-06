@@ -9,6 +9,8 @@ from rest_framework import status
 from django.shortcuts import get_object_or_404
 from .serializers import ProductInfoSerializer
 from rest_framework import generics
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.views import APIView
 
 
 # @api_view(['GET'])
@@ -47,21 +49,23 @@ class OrderListApiView(generics.ListAPIView):
     serializer_class = OrderSerializer 
 
 class UserOrderListApiView(generics.ListAPIView):
-    
     queryset = Order.objects.prefetch_related('items__product')
     serializer_class = OrderSerializer
+    permission_classes =[IsAuthenticated,]
 
     def get_queryset(self):
         user = self.request.user
         qs = super().get_queryset()
         return qs.filter(user = user) 
 
-@api_view(['GET'])
-def product_info(request):
-    products = Product.objects.all()
-    serializer = ProductInfoSerializer({
-        'products':products,
-        'count':len(products),
-        'max_price':products.aggregate(max_price= Max('price'))['max_price']
-    })
-    return Response(serializer.data)
+
+class ProductInfoApiView(APIView):
+    def get(self, request):
+        products = Product.objects.all()
+        serializer = ProductInfoSerializer({
+            'products':products,
+            'count':len(products),
+            'max_price':products.aggregate(max_price= Max('price'))['max_price']
+        })
+        return Response(serializer.data)
+
