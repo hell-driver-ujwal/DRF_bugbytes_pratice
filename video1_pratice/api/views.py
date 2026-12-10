@@ -35,6 +35,7 @@ class ProductListApiView(generics.ListAPIView):
 class ProductDetailApiView(generics.RetrieveAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializers
+    
 
 
 # @api_view(['GET'])
