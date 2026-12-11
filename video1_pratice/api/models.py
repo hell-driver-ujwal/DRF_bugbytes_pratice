@@ -12,6 +12,7 @@ class Product(models.Model):
     stock = models.IntegerField()
     image = models.ImageField(upload_to='product/', blank=True, null = True)
 
+
     @property
     def in_stock(self):
         return self.stock > 0 

@@ -3,10 +3,25 @@ GET http://127.0.0.1:8000/products/ HTTP/1.1
 
 POST http://127.0.0.1:8000/products/ HTTP/1.1
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDAzNjA3LCJpYXQiOjE3OTcwMDMzMDcsImp0aSI6ImQ4NjkwZTM0MmI0YjRlODU5ZjUzNWU5ODRmODIxNTI0IiwidXNlcl9pZCI6IjIifQ.xaWKCF8FKoZYsyCinzv2JS4gf6w7ftzktgE-uX0ByNs
+
+{   
+    "name":"sods",
+    "description": "thisss is the shite",
+    "price": 30000.00,
+    "stock": 1000,
+    "user":"ujwal"
+}
+
+###
+POST http://127.0.0.1:8000/api/token/ HTTP/1.1
+Content-Type: application/json
 
 {
-    "name": "kingfwf",
-    "description": "this is the shit",
-    "price": 300.00,
-    "stock": 1000
+    "username":"ujwal",
+    "password":"1234"
 }
+
+###
+GET http://127.0.0.1:8000/user-orders/ HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MDAzOTM2LCJpYXQiOjE3OTcwMDM2MzYsImp0aSI6Ijc4ZDRkMWRlZWEyYjQ3MmM5NjUyMTMxNjQ5NWFkNjFhIiwidXNlcl9pZCI6IjIifQ.G1S7UNB6VUUShFtaxtl7UJ4LjM8jKMgONf_KFIu0Eeg
