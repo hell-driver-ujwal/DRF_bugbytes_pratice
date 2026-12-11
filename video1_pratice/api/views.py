@@ -9,7 +9,7 @@ from rest_framework import status
 from django.shortcuts import get_object_or_404
 from .serializers import ProductInfoSerializer
 from rest_framework import generics
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticated , IsAdminUser , AllowAny
 from rest_framework.views import APIView
 
 
@@ -21,10 +21,16 @@ from rest_framework.views import APIView
 #         return Response(serilizer.data, status=status.HTTP_200_OK)
 
 
-class ProductListApiView(generics.ListAPIView):
-    queryset = Product.objects.filter(stock__gt = 0)
+class ProductListCreateApiView(generics.ListCreateAPIView):
+    queryset = Product.objects.all()
     serializer_class = ProductSerializers
 
+    def get_permissions(self):
+        self.permission_classes = [AllowAny]
+        if self.request.method == 'POST':
+            self.permission_classes = [IsAdminUser]
+        return super().get_permissions()
+    
 # @api_view(['GET'])
 # def product_detail(request, pk):
 #     if request.method =='GET':
