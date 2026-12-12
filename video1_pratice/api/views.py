@@ -38,9 +38,20 @@ class ProductListCreateApiView(generics.ListCreateAPIView):
 #         serilizer = ProductSerializers(product)
 #         return Response(serilizer.data, status=status.HTTP_200_OK)
 
-class ProductDetailApiView(generics.RetrieveAPIView):
+class ProductDetailApiView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializers
+
+    def get_permissions(self):
+        self.permission_classes = [AllowAny]
+        if self.request.method in ["PATCH","DELETE","PUT"]:
+            self.permission_classes = [IsAdminUser]
+        print("User:", self.request.user)
+        print("Authenticated:", self.request.user.is_authenticated)
+        print("Admin:", self.request.user.is_staff)
+        print("Authentication method:",
+            self.request.successful_authenticator)
+        return super().get_permissions()
     
 
 
