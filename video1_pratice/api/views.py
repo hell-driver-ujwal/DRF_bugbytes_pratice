@@ -11,6 +11,9 @@ from .serializers import ProductInfoSerializer
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated , IsAdminUser , AllowAny
 from rest_framework.views import APIView
+from .filters import ProductFilter, IsStockFilterBackend
+from rest_framework import filters
+from django_filters.rest_framework import DjangoFilterBackend
 
 
 # @api_view(['GET'])
@@ -24,6 +27,18 @@ from rest_framework.views import APIView
 class ProductListCreateApiView(generics.ListCreateAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializers
+    filterset_class = ProductFilter
+    filter_backends = [
+
+        DjangoFilterBackend, 
+        filters.SearchFilter,
+        filters.OrderingFilter,
+        IsStockFilterBackend,
+
+        ]
+    
+    search_fields = ['=name','description']
+    ordering_fields =['name','price', 'stock']
 
     def get_permissions(self):
         self.permission_classes = [AllowAny]
