@@ -14,7 +14,8 @@ from rest_framework.views import APIView
 from .filters import ProductFilter, IsStockFilterBackend
 from rest_framework import filters
 from django_filters.rest_framework import DjangoFilterBackend
-
+from rest_framework.pagination import PageNumberPagination
+from rest_framework import viewsets
 
 # @api_view(['GET'])
 # def product_list(request):
@@ -25,7 +26,7 @@ from django_filters.rest_framework import DjangoFilterBackend
 
 
 class ProductListCreateApiView(generics.ListCreateAPIView):
-    queryset = Product.objects.all()
+    queryset = Product.objects.all().order_by('pk')
     serializer_class = ProductSerializers
     filterset_class = ProductFilter
     filter_backends = [
@@ -36,7 +37,13 @@ class ProductListCreateApiView(generics.ListCreateAPIView):
         IsStockFilterBackend,
 
         ]
-    
+
+    pagination_class = PageNumberPagination
+    pagination_class.page_size = 3
+    pagination_class.page_query_param = 'pag_num'
+    pagination_class.page_size_query_param = 'size'
+    pagination_class.max_page_size=10
+
     search_fields = ['=name','description']
     ordering_fields =['name','price', 'stock']
 
@@ -45,7 +52,7 @@ class ProductListCreateApiView(generics.ListCreateAPIView):
         if self.request.method == 'POST':
             self.permission_classes = [IsAdminUser]
         return super().get_permissions()
-    
+
 # @api_view(['GET'])
 # def product_detail(request, pk):
 #     if request.method =='GET':
@@ -77,19 +84,28 @@ class ProductDetailApiView(generics.RetrieveUpdateDestroyAPIView):
 #         serilizer = OrderSerializer(order, many = True)
 #         return Response(serilizer.data, status=status.HTTP_200_OK)
 
-class OrderListApiView(generics.ListAPIView):
+
+
+
+class OrderViewset(viewsets.ModelViewSet):
     queryset = Order.objects.prefetch_related('items__product')
     serializer_class = OrderSerializer 
+    permission_classes =[AllowAny]
 
-class UserOrderListApiView(generics.ListAPIView):
-    queryset = Order.objects.prefetch_related('items__product')
-    serializer_class = OrderSerializer
-    permission_classes =[IsAuthenticated,]
 
-    def get_queryset(self):
-        user = self.request.user
-        qs = super().get_queryset()
-        return qs.filter(user = user) 
+# class OrderListApiView(generics.ListAPIView):
+#     queryset = Order.objects.prefetch_related('items__product')
+#     serializer_class = OrderSerializer 
+
+# class UserOrderListApiView(generics.ListAPIView):
+#     queryset = Order.objects.prefetch_related('items__product')
+#     serializer_class = OrderSerializer
+#     permission_classes =[IsAuthenticated,]
+
+#     def get_queryset(self):
+#         user = self.request.user
+#         qs = super().get_queryset()
+#         return qs.filter(user = user) 
 
 
 class ProductInfoApiView(APIView):
