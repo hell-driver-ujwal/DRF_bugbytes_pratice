@@ -42,7 +42,7 @@ POST http://127.0.0.1:8000/api/token/ HTTP/1.1
 Content-Type: application/json
 
 {
-    "username":"ujwal",
+    "username":"ujwal2",
     "password":"1234"
 }
 
@@ -57,3 +57,11 @@ Content-Type: application/json
 {
     "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzE1MzIyMywiaWF0IjoxNzk3MDY2ODIzLCJqdGkiOiJhMmRhYTczMGEwNmY0M2JkOTFkZjY5NWE4ZGI3YmRkYyIsInVzZXJfaWQiOiIyIn0.HKJgUqghSnQ2CPhYHg-arf2nJVlGq6b-cj3H9dTrrfI"
 }
+
+###
+GET http://127.0.0.1:8000/orders/ HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MjYwODU3LCJpYXQiOjE3OTcyNjA1NTcsImp0aSI6IjU0MjQ0MWVlMDM5YjQzZDRhNWJjMzQyNDVlYTY5MmIzIiwidXNlcl9pZCI6IjUifQ.Z6DVE6qiIVCzMXJUW3_beh3hmKqGojINhmqib6_URyA
+
+###
+GET http://127.0.0.1:8000/orders/bd9fbe8f-3dd7-456c-b0b6-334bab9cdc59 HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MjYxMjEzLCJpYXQiOjE3OTcyNjA5MTMsImp0aSI6IjFlNDg4NmU5NDkwMjRmOTRiYTY5Y2VmNTkyYjVlZDE5IiwidXNlcl9pZCI6IjUifQ.05FA-k3-A9t2FWoaScb5y8CY5yMP3r_kv7xsqQ-qV2Q

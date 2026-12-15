@@ -11,11 +11,13 @@ from .serializers import ProductInfoSerializer
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated , IsAdminUser , AllowAny
 from rest_framework.views import APIView
-from .filters import ProductFilter, IsStockFilterBackend
+from .filters import ProductFilter, IsStockFilterBackend, OrderFilter
 from rest_framework import filters
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.pagination import PageNumberPagination
 from rest_framework import viewsets
+from rest_framework.decorators import action
+
 
 # @api_view(['GET'])
 # def product_list(request):
@@ -90,7 +92,30 @@ class ProductDetailApiView(generics.RetrieveUpdateDestroyAPIView):
 class OrderViewset(viewsets.ModelViewSet):
     queryset = Order.objects.prefetch_related('items__product')
     serializer_class = OrderSerializer 
-    permission_classes =[AllowAny]
+    permission_classes =[IsAuthenticated]
+    pagination_class = None
+    filterset_class = OrderFilter
+    filter_backends =[
+        DjangoFilterBackend
+    ]
+
+    def get_queryset(self):
+        qs =  super().get_queryset()
+        if not self.request.user .is_staff:
+            qs = qs.filter(user = self.request.user)
+        return qs
+
+    # #no need
+    # @action(
+    #         detail=False, 
+    #         methods=['Get'], 
+    #         url_path='user-orders',
+    #         )
+    # def user_orders(self, request):
+    #     orders = self.get_queryset().filter(user = request.user)
+    #     serializer = self.get_serializer(orders, many = True)
+    #     return Response(serializer.data)
+
 
 
 # class OrderListApiView(generics.ListAPIView):
