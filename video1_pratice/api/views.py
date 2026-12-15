@@ -1,13 +1,16 @@
 from django.shortcuts import render
 from django.db.models import Max
 from django.http import JsonResponse
-from api.serializers import ProductSerializers, OrderItemSerializer, OrderSerializer
+from .serializers import (ProductSerializers, 
+                          OrderItemSerializer, 
+                          OrderSerializer, 
+                          ProductInfoSerializer, 
+                          OrderCreateSerializer)
 from api.models import Product, Order, OrderItem
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
 from django.shortcuts import get_object_or_404
-from .serializers import ProductInfoSerializer
 from rest_framework import generics
 from rest_framework.permissions import IsAuthenticated , IsAdminUser , AllowAny
 from rest_framework.views import APIView
@@ -19,7 +22,7 @@ from rest_framework import viewsets
 from rest_framework.decorators import action
 
 
-# @api_view(['GET'])
+# @api_view(['GET'])  
 # def product_list(request):
 #     if request.method == 'GET':
 #         products = Product.objects.all()
@@ -99,6 +102,14 @@ class OrderViewset(viewsets.ModelViewSet):
         DjangoFilterBackend
     ]
 
+    def perform_create(self, serializer):
+        serializer.save(user = self.request.user)
+        
+    def get_serializer_class(self):
+        if self.action == 'create':
+            return OrderCreateSerializer
+        return super().get_serializer_class()
+    
     def get_queryset(self):
         qs =  super().get_queryset()
         if not self.request.user .is_staff:
