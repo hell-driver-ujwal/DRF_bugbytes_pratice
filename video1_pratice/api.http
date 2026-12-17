@@ -64,7 +64,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiY
 
 ###
 GET http://127.0.0.1:8000/orders/bd9fbe8f-3dd7-456c-b0b6-334bab9cdc59 HTTP/1.1
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MjYxMjEzLCJpYXQiOjE3OTcyNjA5MTMsImp0aSI6IjFlNDg4NmU5NDkwMjRmOTRiYTY5Y2VmNTkyYjVlZDE5IiwidXNlcl9pZCI6IjUifQ.05FA-k3-A9t2FWoaScb5y8CY5yMP3r_kv7xsqQ-qV2Q
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3NTIwNzEzLCJpYXQiOjE3OTc1MjA0MTMsImp0aSI6ImIzMWVlNTg3ODMzNTRjNDI4ZmY4NjBmZTNiZGRlZTRlIiwidXNlcl9pZCI6IjIifQ.mra8-2vG1G1LV0pCDzGiVuD-DzFiljmIr2aIdb9BZhA
 
 ###
 POST http://127.0.0.1:8000/orders/ HTTP/1.1
@@ -83,4 +83,19 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiY
         "quantity": 3
       }
     ]
+}
+
+###
+PUT http://127.0.0.1:8000/orders/bd9fbe8f-3dd7-456c-b0b6-334bab9cdc59/ HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3NTIwNzEzLCJpYXQiOjE3OTc1MjA0MTMsImp0aSI6ImIzMWVlNTg3ODMzNTRjNDI4ZmY4NjBmZTNiZGRlZTRlIiwidXNlcl9pZCI6IjIifQ.mra8-2vG1G1LV0pCDzGiVuD-DzFiljmIr2aIdb9BZhA
+Content-Type: application/json
+
+{
+  "status": "Pending",
+  "items": [
+    {
+      "product":2,
+      "quantity":10
+    }
+  ]
 }
