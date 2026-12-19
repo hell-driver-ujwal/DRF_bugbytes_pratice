@@ -21,6 +21,9 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.pagination import PageNumberPagination
 from rest_framework import viewsets
 from rest_framework.decorators import action
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import cache_page
+
 
 
 # @api_view(['GET'])  
@@ -44,15 +47,26 @@ class ProductListCreateApiView(generics.ListCreateAPIView):
 
         ]
 
-    pagination_class = PageNumberPagination
-    pagination_class.page_size = 3
-    pagination_class.page_query_param = 'pag_num'
-    pagination_class.page_size_query_param = 'size'
-    pagination_class.max_page_size=10
+    pagination_class = None 
+    # pagination_class = PageNumberPagination
+    # pagination_class.page_size = 3
+    # pagination_class.page_query_param = 'pag_num'
+    # pagination_class.page_size_query_param = 'size'
+    # pagination_class.max_page_size=10
 
     search_fields = ['=name','description']
     ordering_fields =['name','price', 'stock']
 
+
+    @method_decorator(cache_page(60 * 60 , key_prefix='product_list'))
+    def list(self, request, *args, **kwargs):
+        return super().list(request, *args, **kwargs)
+
+    def get_queryset(self):
+        import time 
+        time.sleep(2)
+        return super().get_queryset()
+    
     def get_permissions(self):
         self.permission_classes = [AllowAny]
         if self.request.method == 'POST':
