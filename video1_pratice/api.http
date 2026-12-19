@@ -42,13 +42,13 @@ POST http://127.0.0.1:8000/api/token/ HTTP/1.1
 Content-Type: application/json
 
 {
-    "username":"ujwal",
+    "username":"ujwal1",
     "password":"1234"
 }
 
 ###
 GET http://127.0.0.1:8000/orders/ HTTP/1.1
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MzA1ODAxLCJpYXQiOjE3OTczMDU1MDEsImp0aSI6IjRmZTg4MjcyM2ExYjQ3NDY4MzJmM2RmZGIyOGIyYTdjIiwidXNlcl9pZCI6IjIifQ.oHbl7isPRKUT5dkM0YDX9s0SCK6C31foEWGAWJ1204Y
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3Njg3NjI2LCJpYXQiOjE3OTc2ODczMjYsImp0aSI6ImE4MGRkNWZkZjY0NzQ4MzFiZmFkOTZiZWFjYTc3YzMxIiwidXNlcl9pZCI6IjQifQ.xcPXhczNORDPl_Vc8HTTgpW9Xghoc99dk-2vIKKeJNo
 
 ###
 POST http://127.0.0.1:8000/api/token/refresh/ HTTP/1.1
@@ -60,23 +60,23 @@ Content-Type: application/json
 
 ###
 GET http://127.0.0.1:8000/orders/ HTTP/1.1
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MjYwODU3LCJpYXQiOjE3OTcyNjA1NTcsImp0aSI6IjU0MjQ0MWVlMDM5YjQzZDRhNWJjMzQyNDVlYTY5MmIzIiwidXNlcl9pZCI6IjUifQ.Z6DVE6qiIVCzMXJUW3_beh3hmKqGojINhmqib6_URyA
-
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3NjkyMTk1LCJpYXQiOjE3OTc2ODg1OTUsImp0aSI6IjhlMmU0OGJkZDI0NTRiODBhODgwM2I3ZjE1ODg4NmRkIiwidXNlcl9pZCI6IjQifQ.sjSOi_bRg93BPCCHLKcTAAVQYcWnD9IUSTtJUqZDFZc
 ###
-GET http://127.0.0.1:8000/orders/bd9fbe8f-3dd7-456c-b0b6-334bab9cdc59 HTTP/1.1
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3NTIwNzEzLCJpYXQiOjE3OTc1MjA0MTMsImp0aSI6ImIzMWVlNTg3ODMzNTRjNDI4ZmY4NjBmZTNiZGRlZTRlIiwidXNlcl9pZCI6IjIifQ.mra8-2vG1G1LV0pCDzGiVuD-DzFiljmIr2aIdb9BZhA
+
+GET http://127.0.0.1:8000/orders/51cb0adb-ff36-4189-9638-1cbf951db193 HTTP/1.1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3NjkyMTk1LCJpYXQiOjE3OTc2ODg1OTUsImp0aSI6IjhlMmU0OGJkZDI0NTRiODBhODgwM2I3ZjE1ODg4NmRkIiwidXNlcl9pZCI6IjQifQ.sjSOi_bRg93BPCCHLKcTAAVQYcWnD9IUSTtJUqZDFZc
 
 ###
 POST http://127.0.0.1:8000/orders/ HTTP/1.1
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3MzQyNjkxLCJpYXQiOjE3OTczNDIzOTEsImp0aSI6IjFiMThiZTcwYTgwOTRmYWJhM2M3NTVkZjVhZDU2ZThiIiwidXNlcl9pZCI6IjIifQ.ovMe4QNflv674esrNfFP7Z-Ej9mVS0P5-mlbz5MXDoA
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3NjkyMTk1LCJpYXQiOjE3OTc2ODg1OTUsImp0aSI6IjhlMmU0OGJkZDI0NTRiODBhODgwM2I3ZjE1ODg4NmRkIiwidXNlcl9pZCI6IjQifQ.sjSOi_bRg93BPCCHLKcTAAVQYcWnD9IUSTtJUqZDFZc
 
 {
 "status": "Pending",
 "items": [
       {
         "product": 1,
-        "quantity": 9
+        "quantity": 10
       },
        {
         "product": 2,
