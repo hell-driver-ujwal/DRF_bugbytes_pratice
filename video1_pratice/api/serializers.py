@@ -1,6 +1,18 @@
 from rest_framework import serializers
-from .models import Product, OrderItem , Order
+from .models import Product, OrderItem , Order, User
 from django.db import transaction
+
+
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields =('get_full_name',
+                 'email',
+                'orders',
+                )
+        
+    
+
 
 class ProductSerializers(serializers.ModelSerializer):
     class Meta:
@@ -46,7 +58,7 @@ class OrderCreateSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         orderitem_data = validated_data.pop('items')
-        
+
         with transaction.atomic():
             order = Order.objects.create(**validated_data)
 

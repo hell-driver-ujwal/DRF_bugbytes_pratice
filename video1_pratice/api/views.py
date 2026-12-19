@@ -5,8 +5,9 @@ from .serializers import (ProductSerializers,
                           OrderItemSerializer, 
                           OrderSerializer, 
                           ProductInfoSerializer, 
-                          OrderCreateSerializer)
-from api.models import Product, Order, OrderItem
+                          OrderCreateSerializer,
+                          UserSerializer)
+from api.models import Product, Order, OrderItem, User
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
@@ -154,3 +155,9 @@ class ProductInfoApiView(APIView):
         })
         return Response(serializer.data)
 
+
+
+class UserListView(generics.ListAPIView):
+    queryset = User.objects.all()
+    serializer_class = UserSerializer
+    pagination_class = None
