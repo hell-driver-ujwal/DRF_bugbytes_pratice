@@ -24,7 +24,7 @@ from rest_framework.decorators import action
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import cache_page
 from django.views.decorators.vary import vary_on_headers
-
+from rest_framework.throttling import ScopedRateThrottle
 
 # @api_view(['GET'])  
 # def product_list(request):
@@ -35,6 +35,9 @@ from django.views.decorators.vary import vary_on_headers
 
 
 class ProductListCreateApiView(generics.ListCreateAPIView):
+    throttle_scope = 'products'
+    throttle_classes = [ScopedRateThrottle, ]
+    
     queryset = Product.objects.all().order_by('pk')
     serializer_class = ProductSerializers
     filterset_class = ProductFilter
@@ -63,8 +66,8 @@ class ProductListCreateApiView(generics.ListCreateAPIView):
         return super().list(request, *args, **kwargs)
 
     def get_queryset(self):
-        import time 
-        time.sleep(2)
+        # import time 
+        # time.sleep(2)
         return super().get_queryset()
     
     def get_permissions(self):
@@ -108,6 +111,7 @@ class ProductDetailApiView(generics.RetrieveUpdateDestroyAPIView):
 
 
 class OrderViewset(viewsets.ModelViewSet):
+    throttle_scope = 'orders'
     queryset = Order.objects.prefetch_related('items__product')
     serializer_class = OrderSerializer 
     permission_classes =[IsAuthenticated]
@@ -138,7 +142,7 @@ class OrderViewset(viewsets.ModelViewSet):
         if not self.request.user .is_staff:
             qs = qs.filter(user = self.request.user)
         return qs
-
+ 
     # #no need
     # @action(
     #         detail=False, 

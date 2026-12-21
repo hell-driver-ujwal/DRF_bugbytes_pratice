@@ -18,11 +18,14 @@ class ProductSerializers(serializers.ModelSerializer):
     class Meta:
         model = Product
         fields = (
+            'id',
             'name',
             'description',
             'price',
             'stock',
         )
+        read_only_fields = ('id',)
+
     def validate_price(self, value):
         if value <= 0 :
             raise serializers.ValidationError(
