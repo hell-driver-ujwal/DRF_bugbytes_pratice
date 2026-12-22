@@ -25,6 +25,7 @@ from django.utils.decorators import method_decorator
 from django.views.decorators.cache import cache_page
 from django.views.decorators.vary import vary_on_headers
 from rest_framework.throttling import ScopedRateThrottle
+from .tasks import send_order_confirmation_email
 
 # @api_view(['GET'])  
 # def product_list(request):
@@ -127,10 +128,9 @@ class OrderViewset(viewsets.ModelViewSet):
     def list(self, request, *args, **kwargs):
         return super().list(request, *args, **kwargs)
 
-
-    
     def perform_create(self, serializer):
-        serializer.save(user = self.request.user)
+        order = serializer.save(user = self.request.user)
+        send_order_confirmation_email.delay(order.order_id, self.request.user.email)
         
     def get_serializer_class(self):
         if self.action == 'create' or self.action == 'update':

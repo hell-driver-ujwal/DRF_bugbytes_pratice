@@ -128,11 +128,28 @@ REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework_simplejwt.authentication.JWTAuthentication',
         'rest_framework.authentication.SessionAuthentication',
+       
+        
     ],
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
     'DEFAULT_FILTER_BACKENDS': ['django_filters.rest_framework.DjangoFilterBackend'],
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
-    'PAGE_SIZE': 2
+    'PAGE_SIZE': 2,
+
+    'DEFAULT_THROTTLE_CLASSES': [
+            'rest_framework.throttling.AnonRateThrottle',
+            # 'rest_framework.throttling.UserRateThrottle'
+            # 'rest_framework.throttling.ScopedRateThrottle',
+        ],
+        
+    'DEFAULT_THROTTLE_RATES': {
+            'anon': '2/minutes',
+            # 'user': '8/minutes',
+            # 'burst': '10/minuted',
+            # 'sustained':'15/minutes'
+            'products': '3/minutes',
+            'orders': '4/minutes',
+    }
 
 }
 
@@ -170,19 +187,11 @@ SIMPLE_JWT = {
     "REFRESH_TOKEN_LIFETIME": timedelta(days=1)
 }
 
-REST_FRAMEWORK = {
-    'DEFAULT_THROTTLE_CLASSES': [
-        'rest_framework.throttling.AnonRateThrottle',
-        # 'rest_framework.throttling.UserRateThrottle'
-        # 'rest_framework.throttling.ScopedRateThrottle',
-    ],
-    
-    'DEFAULT_THROTTLE_RATES': {
-        'anon': '2/minutes',
-        # 'user': '8/minutes',
-        # 'burst': '10/minuted',
-        # 'sustained':'15/minutes'
-        'products': '3/minutes',
-        'orders': '4/minutes',
-    }
-}
+# tell celery about redis - same url as cache settings
+CELERY_BROKER_URL = "redis://127.0.0.1:6379/1"
+
+# storing the result of the task 
+CELERY_RESULT_BACKEND = "redis://127.0.0.1:6379/1"
+
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+

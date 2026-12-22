@@ -50,11 +50,11 @@ class ProductAPITestCase(APITestCase):
     def test_unauthorized_update_product(self):
         data = {"name":"updated Product"}
         response = self.client.put(self.url, data)
-        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
     def test_unauthorized_delete_product(self):
         response = self.client.delete(self.url)
-        self.assertEqual(response.status_code,status.HTTP_403_FORBIDDEN)
+        self.assertEqual(response.status_code,status.HTTP_401_UNAUTHORIZED)
 
     def test_only_admin_can_delete_product(self):
         self.client.login(username = 'user', password = 'user123')
